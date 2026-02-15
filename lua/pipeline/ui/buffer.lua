@@ -78,7 +78,7 @@ end
 local function get_line_str(line)
   return table.concat(
     vim.tbl_map(function(segment)
-      return segment.str
+      return segment.str:match("^[^\n]*")
     end, line),
     ''
   )
